@@ -65,4 +65,17 @@ spec:
     permanent: false
 
 
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: idcrook-com-wildcard-fallback-redirect
+  # namespace: default
+spec:
+  redirectRegex:
+    # Captures everything else and hard redirects to www.idcrook.com
+    regex: "^.*$"
+    replacement: "https://www.idcrook.com/"
+    permanent: false
+
 # See tinyauth.yaml for its middleware
