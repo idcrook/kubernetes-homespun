@@ -18,11 +18,11 @@ spec:
     metadata:
       labels:
         app: heimdall
-        version: v2.8.7
+        version: v2.8.8
     spec:
       containers:
         - name: heimdall
-          image: lscr.io/linuxserver/heimdall:2.8.7
+          image: lscr.io/linuxserver/heimdall:2.8.8
           env:
             - name: PUID
               value: "1000"
