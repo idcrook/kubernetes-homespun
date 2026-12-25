@@ -51,6 +51,9 @@
   moduleName = "github.com/fma965/cloudflarewarp"
   version = "v1.0.0"
 
+[experimental.plugins.traefik-warp]
+  moduleName = "github.com/l4rm4nd/traefik-warp"
+  version = "v1.1.5"
 
 # [api]
 # #   insecure = true
