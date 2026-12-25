@@ -11,10 +11,13 @@
 
 [entryPoints.web]
     address = ":80"
+  [entryPoints.web.http]
+    aliasHeadersStrategy = "reject"
 
 [entryPoints.websecure]
   address = ":443"
   [entryPoints.websecure.http]
+    aliasHeadersStrategy = "reject"
     [entryPoints.websecure.http.tls]
     # https://doc.traefik.io/traefik/v3.6/migrate/v3/#encoded-characters-configuration-default-values
     # updated since  `true` is now the default in Traefik 3.6.7
@@ -33,9 +36,12 @@
 
 [entryPoints.ssh]
     address = ":2222"
+    [entryPoints.ssh.http]
+      aliasHeadersStrategy = "reject"
 
 [providers]
   [providers.kubernetesCRD]
+    safeNaming = false
     allowCrossNamespace = true
   [providers.kubernetesIngress]
 
