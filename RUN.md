@@ -49,7 +49,7 @@ kubectl taint node rpiv3 node-role.kubernetes.io/master=effect:NoSchedule
 
 ssh to `rpiv1` (which will be our ingress)
 
-```
+```shell
 # traefik lets encrypt storage
 sudo mkdir -p /srv/configs/acme/
 sudo touch     /srv/configs/acme/acme.json
@@ -87,7 +87,7 @@ cd ~/projects/kubernetes-homespun
 # $EDITOR conf/traefik/traefik-envariable-secrets.yaml
 
 kubectl create -f conf/traefik/traefik-envariable-secrets.yaml
-#kubectl create --save-config -f conf/traefik/traefik-auth-secrets.yaml
+kubectl create --save-config -f conf/traefik/traefik-auth-secrets.yaml
 #kubectl create secret generic basic-auth-secret --from-file conf/traefik/basic-auth-secret
 
 # inspect
@@ -96,21 +96,21 @@ kubectl  get secret | grep -e traefik -e auth
   kubectl --namespace=kube-system get secret traefik-envariable-secrets -o json |\
     jq -r '.data.NAMECHEAP_API_USER' | base64 --decode
 
-# kubectl apply -f conf/traefik/traefik-crd.yaml
-# kubectl apply -f conf/traefik/traefik-rbac.yaml
+kubectl apply -f conf/traefik/traefik-crd.yaml
+kubectl apply -f conf/traefik/traefik-rbac.yaml
 
 kubectl apply -f conf/traefik/traefik-middleware.yaml
 
-# kubectl create configmap traefik-config \
-#     --from-file=conf/traefik/traefik.toml
+kubectl create configmap traefik-config \
+    --from-file=conf/traefik/traefik.toml
 
-# # kubectl apply -f conf/traefik/traefik-auth-secrets.yaml
+# kubectl apply -f conf/traefik/traefik-auth-secrets.yaml
 
-# kubectl get cm
+kubectl get cm 
 
-# kubectl apply -f conf/traefik/traefik-service.yaml
-# grep v3  conf/traefik/traefik-deployment.yaml
-# kubectl apply -f conf/traefik/traefik-deployment.yaml
+kubectl apply -f conf/traefik/traefik-service.yaml
+grep v3  conf/traefik/traefik-deployment.yaml
+kubectl apply -f conf/traefik/traefik-deployment.yaml
 
 # W0807 15:31:41.231717       1 warnings.go:70] v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
 
@@ -124,7 +124,6 @@ kubectl get --namespace tinyauth  secret tinyauth-secrets -o json |\
     jq -r '.data.secretKey' | base64 --decode
 ```
 
-<!-- in-place update configmap
 
 ```shell
 kubectl create configmap traefik-config \
@@ -133,7 +132,6 @@ kubectl create configmap traefik-config \
 
 kubectl get cm traefik-config -o yaml
 ``` 
--->
 
 ### configuring k3s helm-provisioned traefik
 
@@ -145,7 +143,7 @@ kubectl kubectl --namespace=kube-system get all
 ```
 
 
-#### Debugging kubernetes and traefik helpers
+#### Debugging kubernetes and traefik helpers (k3s/helm) in kube-system namespace
 
 ```shell
 kubectl --namespace=kube-system get pods | grep traefik
